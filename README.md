@@ -37,7 +37,7 @@ Pick the path that fits you. **Option A needs no coding or terminal.**
    - `USERS` — the login for the page and WebDAV clients, for example `alice:your-strong-password`
    - `COOKIE` — your full TeraBox cookie header ([how to copy it](docs/SETUP.md#get-your-terabox-cookie))
    Save, then click **Add variable and deploy**.
-4. Open the Worker URL shown after deploy (the default name in this repo is `davbox`, so it is usually `https://davbox.<your-subdomain>.workers.dev`), sign in with `USERS`, and upload a file.
+4. Open the Worker URL shown after deploy (the default name in this repo is `terabox`, so it is usually `https://terabox.<your-subdomain>.workers.dev`), sign in with `USERS`, and upload a file.
 
 The complete walkthrough — including the browser page, optional settings, and fixes for common errors — is in **[docs/SETUP.md](docs/SETUP.md)**.
 

@@ -2,10 +2,10 @@
 
 Your WebDAV address is your Worker URL, with one rule:
 
-- **`PATH` unset (default):** use `https://davbox.<your-subdomain>.workers.dev/`
-- **`PATH=/dav/` (or another base):** use `https://davbox.<your-subdomain>.workers.dev/dav/`
+- **`PATH` unset (default):** use `https://terabox.<your-subdomain>.workers.dev/`
+- **`PATH=/dav/` (or another base):** use `https://terabox.<your-subdomain>.workers.dev/dav/`
 
-Use the same username and password you set in the `USERS` Secret. Replace `davbox.<your-subdomain>.workers.dev` in the examples below with your real Worker hostname.
+Use the same username and password you set in the `USERS` Secret. Replace `terabox.<your-subdomain>.workers.dev` in the examples below with your real Worker hostname.
 
 > **Uploading a file over ~100 MB?** A single WebDAV `PUT` is capped at about 100 MB by Cloudflare's free-plan request limit. Use **Upload files** on the browser page (or the TeraBox app) for files that large — see [FAQ](FAQ.md#limitations).
 
@@ -15,7 +15,7 @@ Register the remote:
 
 ```sh
 rclone config create terabox webdav \
-  url https://davbox.<your-subdomain>.workers.dev/ \
+  url https://terabox.<your-subdomain>.workers.dev/ \
   vendor other \
   user alice \
   pass 'your-strong-password'
@@ -23,7 +23,7 @@ rclone config create terabox webdav \
 rclone lsd terabox:
 ```
 
-If you set `PATH=/dav/`, add `/dav/` to the URL: `url https://davbox.<your-subdomain>.workers.dev/dav/`.
+If you set `PATH=/dav/`, add `/dav/` to the URL: `url https://terabox.<your-subdomain>.workers.dev/dav/`.
 
 Uploads are buffered in memory and sent to TeraBox in chunks. `rclone config create` only registers the remote; to use it as a real directory on Linux, mount it with FUSE:
 
@@ -81,13 +81,13 @@ Use a system unit in `/etc/systemd/system/` instead if the remote was created wi
 Mount it like any WebDAV server. Non-root mounts require an `/etc/fstab` entry (davfs2's own rule). The examples below assume no `PATH`; append `/dav/` if you set `PATH=/dav/`.
 
 ```fstab
-https://davbox.<your-subdomain>.workers.dev/ /mnt/terabox davfs noauto,user,uid=1000,gid=1000 0 0
+https://terabox.<your-subdomain>.workers.dev/ /mnt/terabox davfs noauto,user,uid=1000,gid=1000 0 0
 ```
 
 Then `mount /mnt/terabox` (no sudo). Credentials go in `~/.davfs2/secrets` (or `/etc/davfs2/secrets` for system-wide mounts), one line per URL with three whitespace-separated fields — `URL user password`. davfs2's parser does **not** split `user:password` on a colon: that form parses as username-only and triggers an interactive password prompt.
 
 ```text
-https://davbox.<your-subdomain>.workers.dev/ alice your-strong-password
+https://terabox.<your-subdomain>.workers.dev/ alice your-strong-password
 ```
 
 Recommended `~/.davfs2/davfs2.conf`:
@@ -109,7 +109,7 @@ Two behaviors worth knowing:
 
 ## gvfs / GNOME Files (Linux)
 
-Nautilus and GNOME apps mount WebDAV through `gvfsd-dav` (no config file). From the sidebar choose **Other Locations** → connect to `dav://davbox.<your-subdomain>.workers.dev/` (with `/dav/` appended if you set `PATH=/dav/`) and answer the credential prompt once. The share then appears under `/run/user/<uid>/gvfs/`.
+Nautilus and GNOME apps mount WebDAV through `gvfsd-dav` (no config file). From the sidebar choose **Other Locations** → connect to `dav://terabox.<your-subdomain>.workers.dev/` (with `/dav/` appended if you set `PATH=/dav/`) and answer the credential prompt once. The share then appears under `/run/user/<uid>/gvfs/`.
 
 Two measured behaviors worth knowing:
 
@@ -118,7 +118,7 @@ Two measured behaviors worth knowing:
 - **Slow video-player close.** If mpv (or any GIO-backed player) takes up to ~60 s to close a video opened through the gvfs path, that is a gvfsd-dav/libsoup interaction, not the Worker: one in-flight ranged read is released only by libsoup's 60 s read timeout. Measured 2026-10-18: the same file closes in <0.1 s over a local WebDAV server and in ~0.04 s with mpv straight over HTTPS. Fine result: browse/copy with gvfs, but open media directly:
 
 ```sh
-mpv https://USER:PASSWORD@davbox.<your-subdomain>.workers.dev/path/file.mkv
+mpv https://USER:PASSWORD@terabox.<your-subdomain>.workers.dev/path/file.mkv
 ```
 
 If you use `PATH=/dav/`, include `/dav` before the file path. A small wrapper script or Nautilus custom action keeps credentials out of your shell history.
@@ -126,14 +126,14 @@ If you use `PATH=/dav/`, include `/dav` before the file path. A small wrapper sc
 ## macOS Finder
 
 1. In Finder choose **Go → Connect to Server** (`Cmd+K`).
-2. Enter your Worker URL: `https://davbox.<your-subdomain>.workers.dev/` — add `/dav/` only if you set `PATH=/dav/`.
+2. Enter your Worker URL: `https://terabox.<your-subdomain>.workers.dev/` — add `/dav/` only if you set `PATH=/dav/`.
 3. Choose **Registered User** and enter your `USERS` username and password.
 4. The drive appears in Finder and the sidebar.
 
 ## Windows Explorer
 
 1. Open **File Explorer → This PC → Map network drive** (or right-click **This PC → Add a network location**).
-2. Enter your Worker URL: `https://davbox.<your-subdomain>.workers.dev/` — add `/dav/` only if you set `PATH=/dav/`.
+2. Enter your Worker URL: `https://terabox.<your-subdomain>.workers.dev/` — add `/dav/` only if you set `PATH=/dav/`.
 3. Enter your `USERS` username and password when prompted.
 
 Windows' built-in WebDAV client (WebClient) must be running and accepts HTTPS Basic auth. If you only need occasional access, the browser page is the simplest option; for large uploads, always use **Upload files** there.

@@ -1,4 +1,4 @@
-name = "davbox"
+name = "terabox"
 main = "src/index.ts"
 # Newest runtime date the test toolchain can execute (workerd 2026-06-25 in
 # @cloudflare/vitest-pool-workers). Bumped from 2024-12-01 after auditing

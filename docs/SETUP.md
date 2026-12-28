@@ -41,7 +41,7 @@ You now have your own copy at `github.com/<your-github-name>/terabox-webdav-work
    Preview builds are optional. If you enable them, each Preview gets its own isolated Durable Object because `wrangler.toml` includes a `[previews]` block.
 6. Click **Deploy** and wait for the build to finish. You land on the Worker's overview page.
 
-> **About the Worker name:** `wrangler.toml` in this repo names the Worker `davbox`, so the default address is usually `https://davbox.<your-subdomain>.workers.dev`. Always trust the URL shown on the deploy/Worker page.
+> **About the Worker name:** `wrangler.toml` in this repo names the Worker `terabox`, so the default address is usually `https://terabox.<your-subdomain>.workers.dev`. Always trust the URL shown on the deploy/Worker page.
 
 ### 3. Add your two secrets
 
@@ -75,7 +75,7 @@ If you want the drive in your file manager instead of a browser tab, use **rclon
 
 ```sh
 rclone config create terabox webdav \
-  url https://davbox.<your-subdomain>.workers.dev/ \
+  url https://terabox.<your-subdomain>.workers.dev/ \
   vendor other \
   user alice \
   pass 'your-strong-password'
@@ -99,7 +99,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Wrangler prints your Worker URL (for example `https://davbox.<your-subdomain>.workers.dev`). Next, add the same two secrets:
+Wrangler prints your Worker URL (for example `https://terabox.<your-subdomain>.workers.dev`). Next, add the same two secrets:
 
 ```sh
 npx wrangler secret put USERS   # e.g. alice:your-strong-password
