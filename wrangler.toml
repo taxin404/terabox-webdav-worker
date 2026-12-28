@@ -99,7 +99,7 @@ storage = "sqlite"
 
 # USERS and COOKIE are Secrets — set them per-instance in the dashboard
 # (Settings → Variables and Secrets) or with `wrangler secret put`, never
-# as commented-out vars in this public file. Only the `ndus` cookie is
-# required — a bare value is accepted (the worker normalizes it to
-# `ndus=…; lang=en`); full cookie strings also work. `stoken` is not a
-# TeraBox field. See README "Getting your TeraBox COOKIE".
+# as commented-out vars in this public file. Paste the full browser Cookie
+# header — it is the safe, live-tested option; a bare `ndus` value can be
+# gated upstream. `stoken` is not a TeraBox field. See docs/SETUP.md
+# "Get your TeraBox cookie".

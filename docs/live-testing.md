@@ -1043,7 +1043,7 @@ leaked credentials — pre-rewrite SHAs in old sessions map via the subjects.
 Gates before any push to `main`: `npm run review` (typecheck + tests +
 dry-run deploy).
 
-- `taxin-404/terabox-webdav-worker` — this project (TypeScript Worker)
+- `taxin404/terabox-webdav-worker` — this project (TypeScript Worker)
 - `BenjiThatFoxGuy/bclone` — rclone fork; the Terabox backend ported here
   (`backend/terabox/*.go` is the reference for API semantics)
 - `taxin-404/google-drive-webdav-workers` (branch `test/webdav-compliance`) —

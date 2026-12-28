@@ -1,0 +1,39 @@
+{
+  "repo_name": "TeraBox WebDAV Worker",
+  "tagline": "Your TeraBox cloud, mounted as a WebDAV drive — completely free on Cloudflare's free tier.",
+  "one_sentence_purpose": "Turn a TeraBox account into a WebDAV network drive that runs entirely on Cloudflare Workers, with a browser viewer and chunked uploader included.",
+  "target_users": "Self-hosters, rclone and NAS users, developers who want their TeraBox storage mounted on any device without a VPS or server bill.",
+  "keywords": ["TeraBox", "WebDAV", "Cloudflare Workers", "rclone", "davfs2", "free tier", "self-hosted"],
+  "visual_metaphors": [
+    "A clean system map: TeraBox storage on one side, one Cloudflare Worker in the middle, mounted clients on the other",
+    "A mount path connecting a cloud drive to a local folder",
+    "Terminal/WebDAV metadata in monospace with restrained Cloudflare orange accents"
+  ],
+  "avoid": [
+    "generic cloud clipart",
+    "neon cyberpunk effects",
+    "fake benchmark numbers",
+    "stock photos or mascots",
+    "busy grids and decorative dots"
+  ],
+  "style_adjectives": ["technical", "credible", "minimal", "confident", "calm"],
+  "palette_hint": {
+    "bg_dark": "#0B1220",
+    "surface_dark": "#121C2F",
+    "bg_light": "#FFFFFF",
+    "surface_light": "#F5F8FC",
+    "ink_dark": "#F8FAFC",
+    "ink_light": "#0B1220",
+    "muted_dark": "#A9B8CC",
+    "muted_light": "#52627A",
+    "primary": "#FF8A3D",
+    "primary_on_light": "#D95F00",
+    "secondary": "#7DD3FC",
+    "success": "#6EE7B7"
+  },
+  "assets_needed": [
+    {"path": "assets/readme/hero.dark.svg", "type": "readme_hero_dark", "desc": "Theme-aware hero with title and system map for dark GitHub"},
+    {"path": "assets/readme/hero.light.svg", "type": "readme_hero_light", "desc": "Theme-aware hero with title and system map for light GitHub"},
+    {"path": "assets/social-preview.png", "type": "github_social_preview", "desc": "1280x640 GitHub social preview card rendered from assets/social-preview.svg"}
+  ]
+}

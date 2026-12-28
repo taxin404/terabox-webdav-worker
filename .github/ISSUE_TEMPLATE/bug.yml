@@ -1,0 +1,51 @@
+name: Bug
+description: Something doesn't work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your `COOKIE`, `USERS` password, or private Worker URL.** Redact secrets from logs and screenshots first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest set of steps that shows it.
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: How are you using it?
+      options:
+        - Browser page (viewer / uploader)
+        - rclone
+        - davfs2
+        - GNOME Files (gvfs)
+        - macOS Finder
+        - Windows Explorer
+        - curl or a script
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, commit SHA, or the date you deployed.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and settings
+      description: OS, client version, and any optional Worker settings you changed (PATH, ROOT_ID, TERABOX_DOMAIN, MIN_GAP_MS). Never include secrets.
+    validations:
+      required: false

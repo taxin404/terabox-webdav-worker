@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">TeraBox WebDAV Worker</title>
+  <desc id="desc">TeraBox is mounted as a WebDAV drive through a Cloudflare Worker with a WebDAV server and browser viewer. rclone, Finder, Explorer, davfs2 and GNOME connect at the other end. No VPS, no server bills, Cloudflare free tier, MIT licensed.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'Liberation Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- canvas -->
+  <rect x="1" y="1" width="1198" height="518" rx="27" fill="#0B1220" stroke="#1F2E46" stroke-width="2"/>
+
+  <!-- heading -->
+  <g id="heading">
+    <circle cx="72" cy="64" r="5" fill="#FF8A3D"/>
+    <text x="88" y="70" class="mono" font-size="18" letter-spacing="1.4" fill="#FFB27A">OPEN SOURCE · CLOUDFLARE WORKERS</text>
+
+    <text x="62" y="148" class="sans" font-size="70" font-weight="700" letter-spacing="-1.5">
+      <tspan fill="#F8FAFC">TeraBox</tspan><tspan fill="#FF8A3D"> → </tspan><tspan fill="#F8FAFC">WebDAV</tspan><tspan fill="#FF8A3D" dx="18">Worker</tspan>
+    </text>
+
+    <text x="64" y="192" class="sans" font-size="24" fill="#C7D2E0">Your TeraBox cloud, mounted as a WebDAV drive —</text>
+    <text x="64" y="224" class="sans" font-size="24" fill="#C7D2E0">running entirely on Cloudflare&apos;s free tier.</text>
+  </g>
+
+  <!-- system map -->
+  <g id="system-map">
+    <!-- TeraBox -->
+    <rect x="64" y="276" width="236" height="160" rx="18" fill="#121C2F" stroke="#2A3B55" stroke-width="1.5"/>
+    <text x="88" y="306" class="mono" font-size="16" letter-spacing="1.4" fill="#7DD3FC">STORAGE</text>
+    <text x="88" y="352" class="sans" font-size="31" font-weight="700" fill="#F8FAFC">TeraBox</text>
+    <text x="88" y="384" class="sans" font-size="19" fill="#A9B8CC">your files, unchanged</text>
+
+    <!-- TeraBox to Worker -->
+    <text x="360" y="340" class="mono" font-size="16" letter-spacing="1.2" fill="#A9B8CC" text-anchor="middle">HTTPS</text>
+    <line x1="300" y1="356" x2="410" y2="356" stroke="#FF8A3D" stroke-width="2.5"/>
+    <polygon points="414,356 403,349.5 403,362.5" fill="#FF8A3D"/>
+
+    <!-- Cloudflare Worker -->
+    <rect x="424" y="264" width="368" height="184" rx="18" fill="#14213A" stroke="#FF8A3D" stroke-width="2"/>
+    <text x="450" y="294" class="mono" font-size="16" letter-spacing="1.4" fill="#FFB27A">CLOUDFLARE WORKER</text>
+    <text x="450" y="340" class="sans" font-size="29" font-weight="700" fill="#F8FAFC">WebDAV + viewer</text>
+    <text x="450" y="374" class="sans" font-size="19" fill="#C7D2E0">one Worker on the free tier</text>
+    <text x="450" y="402" class="sans" font-size="19" fill="#C7D2E0">Durable Object keeps locks</text>
+
+    <!-- Worker to clients -->
+    <line x1="792" y1="356" x2="856" y2="356" stroke="#FF8A3D" stroke-width="2.5"/>
+    <path d="M856 287 V425 M856 287 H896 M856 356 H896 M856 425 H896" fill="none" stroke="#FF8A3D" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="900,287 889,280.5 889,293.5" fill="#FF8A3D"/>
+    <polygon points="900,356 889,349.5 889,362.5" fill="#FF8A3D"/>
+    <polygon points="900,425 889,418.5 889,431.5" fill="#FF8A3D"/>
+
+    <!-- clients -->
+    <text x="900" y="252" class="mono" font-size="16" letter-spacing="1.4" fill="#A9B8CC">MOUNT IT WITH</text>
+
+    <rect x="900" y="265" width="236" height="44" rx="12" fill="#121C2F" stroke="#2A3B55" stroke-width="1.5"/>
+    <text x="1018" y="294" class="sans" font-size="21" font-weight="600" fill="#E2E8F0" text-anchor="middle">rclone</text>
+
+    <rect x="900" y="334" width="236" height="44" rx="12" fill="#121C2F" stroke="#2A3B55" stroke-width="1.5"/>
+    <text x="1018" y="363" class="sans" font-size="21" font-weight="600" fill="#E2E8F0" text-anchor="middle">Finder / Explorer</text>
+
+    <rect x="900" y="403" width="236" height="44" rx="12" fill="#121C2F" stroke="#2A3B55" stroke-width="1.5"/>
+    <text x="1018" y="432" class="sans" font-size="21" font-weight="600" fill="#E2E8F0" text-anchor="middle">davfs2 / GNOME</text>
+  </g>
+
+  <!-- metadata -->
+  <g id="metadata">
+    <text x="64" y="490" class="mono" font-size="18" fill="#C7D2E0">
+      <tspan fill="#FF8A3D">●</tspan> No VPS    <tspan fill="#FF8A3D">●</tspan> No server bills    <tspan fill="#6EE7B7">●</tspan> Cloudflare free tier    <tspan fill="#FF8A3D">●</tspan> MIT licensed
+    </text>
+  </g>
+</svg>
