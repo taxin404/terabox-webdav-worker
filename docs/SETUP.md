@@ -38,6 +38,7 @@ You now have your own copy at `github.com/<your-github-name>/terabox-webdav-work
    | Advanced settings → Path | `/` |
 
    Cloudflare installs dependencies itself before running the build. Do **not** put `npm install` or `npm ci` in the Build command.
+   Preview builds are optional. If you enable them, each Preview gets its own isolated Durable Object because `wrangler.toml` includes a `[previews]` block.
 6. Click **Deploy** and wait for the build to finish. You land on the Worker's overview page.
 
 > **About the Worker name:** `wrangler.toml` in this repo names the Worker `davbox`, so the default address is usually `https://davbox.<your-subdomain>.workers.dev`. Always trust the URL shown on the deploy/Worker page.

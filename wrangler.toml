@@ -89,6 +89,16 @@ class_name = "DavState"
 type = "durable-object"
 storage = "sqlite"
 
+# Worker Previews (Cloudflare Workers Builds for branches/PRs) need an explicit
+# previews block. Each Preview gets its own isolated Durable Object namespace;
+# the binding is repeated because the code reads env.DAV_STATE.
+# https://developers.cloudflare.com/workers/previews/resources/#durable-objects
+[previews]
+
+[[previews.durable_objects.bindings]]
+name = "DAV_STATE"
+class_name = "DavState"
+
 # Optional base path the WebDAV surface is served under (gdrive parity),
 # e.g. serve only below /dav/ — requests outside it 404:
 # vars = { PATH = "/dav/" }
